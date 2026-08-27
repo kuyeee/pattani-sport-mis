@@ -1,0 +1,103 @@
+name: Public audit finding
+description: Report a non-confidential finding from an independent review
+title: "[Audit finding] "
+labels:
+  - audit
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security warning:** If this finding includes vulnerability details that could be used to attack a system, do not create a public issue. Use GitHub Private Vulnerability Reporting as described in SECURITY.md. Never include secrets, real PII, production data, or exploit material.
+  - type: input
+    id: finding-title
+    attributes:
+      label: Finding title
+      description: A concise statement of the unmet property.
+    validations:
+      required: true
+  - type: dropdown
+    id: audit-area
+    attributes:
+      label: Audit area
+      options:
+        - Architecture
+        - Database
+        - Identity and registry
+        - Security
+        - Privacy
+        - Data quality
+        - SAT evaluation
+        - QR and registration
+        - Accessibility and operations
+        - Testing
+        - Documentation
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+        - Informational
+    validations:
+      required: true
+  - type: textarea
+    id: affected-component
+    attributes:
+      label: Affected component
+      description: Identify the bounded files, contracts, entities, or modules.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Explain the finding and cite safe evidence. Do not include attack-enabling details.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: State the required control, invariant, or outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: observed-behavior
+    attributes:
+      label: Observed behavior
+      description: State what the reviewer observed and the revision examined.
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: Risk
+      description: Explain impact, likelihood, scope, and severity rationale.
+    validations:
+      required: true
+  - type: textarea
+    id: suggested-remediation
+    attributes:
+      label: Suggested remediation
+      description: Describe the desired property or safe remediation direction.
+    validations:
+      required: true
+  - type: textarea
+    id: test-recommendation
+    attributes:
+      label: Test recommendation
+      description: Define evidence or a regression test that would verify remediation.
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure-check
+    attributes:
+      label: Public disclosure check
+      options:
+        - label: I confirm this issue contains no secrets, real PII, production data, or details that would enable exploitation.
+          required: true

@@ -1,0 +1,52 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Database dumps and exports
+*.sql
+*.dump
+*.dmp
+*.bak
+*.backup
+*.bkp
+*.sqlite
+*.sqlite3
+*.db
+
+# Archives that may contain exports or backups
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+
+# Runtime and local data
+data/private/
+data/production/
+uploads/
+exports/
+backups/
+logs/
+*.log
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

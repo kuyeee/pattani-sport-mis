@@ -1,0 +1,79 @@
+name: Independent audit review
+description: Request an independent review of a bounded, non-confidential scope
+title: "[Audit] "
+labels:
+  - audit
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping review Pattani Sport MIS. Define a scope that can be completed and verified. Do not include secrets, real PII, or attack-enabling vulnerability details. Follow SECURITY.md for confidential reports.
+  - type: dropdown
+    id: audit-area
+    attributes:
+      label: Audit area
+      options:
+        - Architecture
+        - Database
+        - Identity and registry
+        - Security
+        - Privacy
+        - Data quality
+        - SAT evaluation
+        - QR and registration
+        - Accessibility and operations
+        - Testing
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: State the bounded system property, context, and exclusions.
+      placeholder: Review ...; explicitly out of scope ...
+    validations:
+      required: true
+  - type: textarea
+    id: files-modules
+    attributes:
+      label: Files or modules
+      description: List the documents, contracts, schemas, tests, or future modules to review.
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Review objective
+      description: What assurance or decision should this review produce?
+    validations:
+      required: true
+  - type: textarea
+    id: known-risks
+    attributes:
+      label: Known risks
+      description: List safe, non-confidential assumptions or known weaknesses. Use private reporting for attack-enabling details.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-output
+    attributes:
+      label: Expected output
+      description: Define the evidence, finding report, test recommendations, or matrix updates expected.
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer
+      description: Name or GitHub handle, or state "reviewer wanted".
+      placeholder: reviewer wanted
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Link relevant issues, PRs, decision records, requirements, and safe external sources.
+    validations:
+      required: false
