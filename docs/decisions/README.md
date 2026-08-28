@@ -17,3 +17,6 @@ Statuses are `Proposed`, `Accepted`, `Superseded`, or `Rejected`. Accepted recor
 ## Index
 
 - [ADR-0001: Greenfield independence and public repository boundary](0001-greenfield-independence.md)
+- [ADR-0002: Modular monolith first](0002-modular-monolith-first.md) — Proposed
+- [ADR-0003: Canonical database candidate](0003-database-candidate.md) — Proposed
+- [ADR-0004: Application stack candidate](0004-application-stack-candidate.md) — Proposed

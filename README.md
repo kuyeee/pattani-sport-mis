@@ -15,6 +15,10 @@ Start with:
 - [Data dictionary](docs/data-dictionary.md)
 - [Privacy boundary](docs/privacy.md)
 - [Security architecture](docs/security.md)
+- [M0.1 technical foundation](docs/technical-foundation.md)
+- [Initial module boundaries](docs/module-boundaries.md)
+- [Canonical core](docs/canonical-core.md)
+- [Testing strategy](docs/testing-strategy.md)
 - [Governance](GOVERNANCE.md)
 - [Roadmap](ROADMAP.md)
 
