@@ -14,6 +14,30 @@ This roadmap describes sequencing, not a delivery promise. Each phase requires s
 
 Exit criteria: baseline documents exist, safety checks pass, public review is invited, and repository security settings are confirmed.
 
+## M0.1 — Technical Foundation
+
+M0.1 establishes reviewed technical decisions and implementation guardrails before any domain feature begins:
+
+- technology decision;
+- database decision;
+- module boundaries;
+- canonical core specification;
+- security baseline;
+- testing strategy;
+- migration strategy; and
+- local development specification.
+
+The application and database choices remain proposed until hosting constraints, maintainer capability, representative synthetic spikes, and independent review provide sufficient evidence. M0.1 does not include a framework scaffold, database migration, or domain implementation.
+
+### Definition of Done
+
+- [ ] Technical decisions reviewed.
+- [ ] No Critical audit finding remains unresolved in the M0.1 scope.
+- [ ] Database and application ADRs accepted.
+- [ ] Canonical core approved.
+- [ ] Test strategy approved.
+- [ ] Development setup is reproducible from a clean checkout using synthetic data only.
+
 ## Future phases (not authorized in this change)
 
 1. **Canonical registry foundation:** person, organization, affiliation, identity resolution, and authorization contracts.
