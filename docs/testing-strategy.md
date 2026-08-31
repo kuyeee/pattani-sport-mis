@@ -1,7 +1,7 @@
 # M0 Testing Strategy
 
 - **Status:** Proposed
-- **Scope:** Test architecture and release evidence; framework-neutral until the application stack is accepted
+- **Scope:** Risk-based test strategy; selected M0.2 tool contracts are in [test-architecture.md](test-architecture.md)
 
 ## Principles
 
@@ -11,10 +11,10 @@
 - Failures are deterministic and reproducible locally with one documented command.
 - A passed happy path never substitutes for negative, boundary, concurrency, and recovery evidence.
 - **Every high-risk command requires an audit test.**
-- **Every indicator requires regression fixtures before production use.**
+- **Every readiness/report definition requires regression fixtures before production use.**
 - **Every migration requires a forward test and a rollback or forward-recovery plan.**
 
-High-risk commands include identity resolution, role/scope changes, import promotion, official verification/correction, funding/welfare decisions, credential issue/revoke, criteria changes, indicator verification, and assessment close/revision.
+High-risk commands include identity resolution, role/scope changes, import promotion, official verification/correction, funding/welfare decisions, credential issue/revoke, criterion/evidence-mapping changes, and evidence-package release/supersession. No scoring or assessment-close workflow is in scope; see [assessment-readiness.md](assessment-readiness.md).
 
 ## Test layers
 
@@ -24,7 +24,7 @@ Test deterministic functions, value objects, validation rules, normalization, te
 
 ### Domain tests
 
-Test aggregate invariants and allowed state transitions using domain vocabulary. Examples include effective-period overlap, prohibited silent identity merge, completion without participation, official result verification, snapshot supersession, and retry/idempotency outcomes.
+Test aggregate invariants and allowed state transitions using domain vocabulary. Examples include effective-period overlap, prohibited silent identity merge, completion without participation, official result verification, evidence-package supersession, and retry/idempotency outcomes.
 
 Domain tests must distinguish occurrence time, effective time, and recorded time.
 
@@ -52,24 +52,24 @@ No public test uses a production export, even when redacted.
 
 ### Data-quality tests
 
-Version each rule and exercise pass, fail, warning, exception, reclassification, remediation, and reopen states. Verify affected populations and dimensions, effective-date consistency, duplicate detection, historical completeness, official-source verification, lineage gaps, and the rule that an unresolved Critical finding blocks assessment close.
+Version each rule and exercise pass, fail, warning, exception, reclassification, remediation, and reopen states. Verify affected populations and dimensions, effective-date consistency, duplicate detection, historical completeness, official-source verification, source-link gaps, and blocking of the affected reliable output/package when Critical privacy or integrity findings remain. A data-validation result must not be presented as criterion compliance.
 
-### Indicator regression tests
+### Readiness, report and package regression tests
 
-Before any indicator can be used in production, fixtures must cover:
+Before a readiness/report definition is used in production, fixtures must cover:
 
-- authoritative rule/source version;
-- population and denominator;
-- eligibility and exclusions;
-- missing/incomplete source data;
-- double-count prevention;
-- temporal boundaries and historical editions;
-- intermediate values, aggregation, rounding, and score bands;
-- lineage from output to every synthetic source fact;
-- deterministic recomputation; and
-- snapshot close/revision behavior.
+- authoritative criterion/source edition and versioned local requirement mapping;
+- source population, organization scope, period and explicit applicability/exclusion decisions;
+- missing, linked, stale, conflicting and inaccessible evidence without cross-club existence leaks;
+- one source fact reused through references without duplicate entry or double counting;
+- temporal boundaries, source corrections and superseded editions;
+- reproducible management aggregates and declared rounding where applicable;
+- traceability from each output to synthetic source revisions;
+- recipient/purpose/field authorization at export and a stable released manifest;
+- superseding package/correction/redaction behavior; and
+- the invariant that linked/complete evidence does not create an assessment score, pass/fail verdict or certification.
 
-Expected values require independent domain review; tests must not encode an undocumented assumption as authority.
+Expected mappings and report values need an accountable domain decision; fixtures must not invent real SAT criteria or scoring assumptions. These are future feature test requirements, not tests implemented in M0.
 
 ### End-to-end tests
 
@@ -107,7 +107,7 @@ Every migration pull request must provide:
 5. concurrent/runtime compatibility plan where relevant;
 6. rollback test when safe and genuinely reversible, otherwise a forward-recovery plan;
 7. backup/restore prerequisite for destructive or high-risk change; and
-8. independent review for critical identity, authorization, official-record, finance/welfare, or assessment integrity changes.
+8. independent review for critical identity, authorization, official-record, finance/welfare, or released-evidence integrity changes.
 
 “Rollback” must not claim reversibility after information has been discarded. Prefer additive expansion, backfill with reconciliation, cutover, and later contraction.
 
@@ -119,7 +119,9 @@ Repository policy checks scan fixtures for obvious PII patterns. Manual review r
 
 ## Test execution contract
 
-Before a stack is selected, repository policy tests run with:
+M0.2 proposes `composer test` as the eventual canonical entry point, with PHPUnit/Laravel tests, PostgreSQL 18 database evidence, Pint, PHPStan/Larastan, dependency audits, Playwright/axe browser checks, and the existing Python repository-policy checks. [ADR-0008](decisions/0008-test-toolchain.md) records the selection and [test-architecture.md](test-architecture.md) defines suites and gates. No runnable application toolchain is scaffolded yet.
+
+Until that bootstrap is separately authorized, repository policy tests run with:
 
 ```text
 python -m unittest discover -s tests -v

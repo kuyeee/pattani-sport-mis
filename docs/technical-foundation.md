@@ -1,6 +1,6 @@
 # M0.1 Technical Foundation Specification
 
-- **Status:** Proposed
+- **Status:** Proposed; technology candidates advanced by M0.2
 - **Milestone:** [M0 Foundation](https://github.com/kuyeee/pattani-sport-mis/milestone/1)
 - **Scope:** Technical architecture and decision criteria before domain implementation
 - **Non-goals:** Framework scaffold, database migration, feature implementation, production deployment, or operational data processing
@@ -9,11 +9,19 @@
 
 M0.1 defines the smallest technical foundation needed to make later implementation choices reviewable. It deliberately leaves the application stack and database engine open until hosting constraints, maintainer capability, and representative technical spikes provide evidence.
 
+## M0.2 successor decision
+
+[M0.2 Technology and Runtime Decision](technology-runtime.md) now proposes Laravel 13/PHP 8.5, PostgreSQL 18, a server-first interface, an OCI/Linux process contract, Laravel migrations, provider-neutral session authentication with contextual authorization, and a Composer-led test architecture. ADRs 0003–0008 contain the decisions and alternatives. Credential-provider selection remains deferred pending hosting and identity evidence.
+
+These selections remain `Proposed`, not `Accepted`: no hosting inventory or representative application/database/runtime spike is available, and the current evidence workstation lacks PHP, Composer, PostgreSQL tooling, and a container runtime. M0.2 narrows the target for validation; it does not waive the decision gates below or authorize scaffolding, migrations, features, or production deployment.
+
+The user-confirmed boundary in [assessment-readiness.md](assessment-readiness.md) uses criteria to inform work and evidence readiness, not a scoring engine. Earlier references to internal assessment calculations/close are replaced by [ADR-0009](decisions/0009-assessment-ready-management-scope.md).
+
 ## Project model
 
 Pattani Sport MIS is a **greenfield standalone MIS**. It has an independent runtime, database, deployment lifecycle, credentials, backups, and operating procedures. It must not connect to or mutate the legacy `pattanisport` production runtime or database.
 
-The public GitHub repository is for source code, issues, pull requests, documentation, tests, and peer review. Repository automation may validate repository changes, but GitHub Actions must not act as an MIS runtime, scheduler, queue worker, assessment processor, or other business-process engine.
+The public GitHub repository is for source code, issues, pull requests, documentation, tests, and peer review. Repository automation may validate repository changes, but GitHub Actions must not act as an MIS runtime, scheduler, queue worker, evidence-export processor, or other business-process engine.
 
 Deployment must be repeatable outside GitHub and must separate local, test, staging, and production configuration. No production design is approved by this specification.
 
@@ -75,7 +83,7 @@ Candidates are evaluated as families. A final decision must name a framework, su
 | Current hosting constraints | Unknown; may be favorable on shared PHP hosting | Unknown | Unknown |
 | Future portability | Strong with container/process-neutral design | Strong with container/process-neutral design | Strong with WSGI/ASGI and process-neutral design |
 
-**Proposed, not final:** shortlist one maintained opinionated candidate from each family for a small deployment spike. Do not scaffold a framework until hosting facts and maintainer availability are recorded.
+**M0.1 evaluation result:** shortlist one maintained opinionated candidate from each family for a small deployment spike. M0.2 subsequently selected Laravel 13/PHP 8.5 as the proposed target; do not scaffold it until the remaining host and review gates are addressed.
 
 ## Database candidates
 
@@ -92,7 +100,7 @@ Candidates are evaluated as families. A final decision must name a framework, su
 | Current hosting constraints | Unknown | Unknown; potentially broader low-cost hosting |
 | Future portability/analytics | Strong SQL, views, JSON, indexing, windows, and analytics interoperability | Strong common SQL and analytics support; engine/version differences need control |
 
-Database selection remains `Proposed`; see [ADR-0003](decisions/0003-database-candidate.md). Hosting compatibility and operator familiarity are open questions.
+PostgreSQL 18 is the M0.2 proposed selection; see [ADR-0003](decisions/0003-database-candidate.md). Hosting compatibility, recovery evidence, and operator ownership remain open acceptance gates.
 
 ## Frontend candidates
 
@@ -109,7 +117,7 @@ Database selection remains `Proposed`; see [ADR-0003](decisions/0003-database-ca
 | Current hosting constraints | Likely favorable, not yet verified | Unknown | Unknown but generally compatible with server-first deployment |
 | Future portability | Strong through stable HTTP contracts | Strong through stable APIs | Strong when enhancement layer uses documented APIs |
 
-**Proposed, not final:** prefer a responsive server-first or hybrid proof of concept for staff workflows unless usability evidence shows that a full SPA is necessary. This is a direction for evaluation, not a selected implementation.
+**M0.2 proposed selection:** use responsive server-rendered Blade with targeted progressive enhancement unless usability evidence shows that a richer client is necessary. The server remains authoritative; this selection still requires accessibility and staff-journey validation.
 
 ## Mobile strategy
 
@@ -121,7 +129,7 @@ A PWA may be proposed later if evidence shows material benefit. Offline writes, 
 
 Background jobs, if later required, run through a worker deployed with the MIS runtime and backed by an approved local/runtime queue mechanism. The design must define ownership, idempotency, retry limit, backoff, dead-letter or exception workflow, visibility, authorization context, and audit correlation.
 
-GitHub Actions must never serve as the business queue or execute registration, import, notification, evaluation, snapshot, finance, welfare, or other operational jobs.
+GitHub Actions must never serve as the business queue or execute registration, import, notification, readiness reporting, evidence export, finance, welfare, or other operational jobs.
 
 ## Security baseline
 
@@ -130,7 +138,7 @@ GitHub Actions must never serve as the business queue or execute registration, i
 - Use least-privilege database and worker identities.
 - Keep secrets outside source control and logs.
 - Validate and stage hostile imports before canonical promotion.
-- Audit high-risk commands, privilege changes, verification, imports, and assessment actions.
+- Audit high-risk commands, privilege changes, verification, imports, and evidence-package actions.
 - Apply the threat model and independent-review rules before implementation.
 
 ## Migration baseline
@@ -157,6 +165,6 @@ Before accepting an application or database ADR, reviewers need:
 - What recovery objectives and expected data/traffic volumes apply?
 - Which authentication integration and identity assurance levels are required?
 - Which staff workflows need rich client behavior or offline capability?
-- What authoritative SAT specifications and historical source evidence will later govern evaluation?
+- Which authoritative criterion editions and source evidence should inform ordinary workflows, local readiness requirements and scoped reports?
 
-Until these questions have evidence, the stack and database remain candidates rather than final selections.
+Until these questions have evidence and independent review, the M0.2 selections remain proposed rather than accepted implementation authority.

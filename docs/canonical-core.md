@@ -10,7 +10,7 @@ The canonical core supplies stable references used across bounded contexts. It d
 - Identifiers are opaque, stable, non-recycled, and contain no name, national identifier, phone, organization code, or mutable business meaning.
 - Internal identifiers are not automatically public. Public identifiers are separate, revocable/replaceable when appropriate, and expose no sequence or PII.
 - Record timestamps (`recorded_at`) are distinct from real-world effective dates.
-- Corrections create attributable revisions and preserve assessment-relevant history.
+- Corrections create attributable revisions and preserve operational and released-evidence history.
 - Fields are minimized; extensions require owner, purpose, classification, retention, validation, and projection decisions.
 
 ## Person
@@ -70,10 +70,10 @@ The canonical core supplies stable references used across bounded contexts. It d
 | Property | Specification |
 | --- | --- |
 | Identity | Opaque `fiscal_period_id` assigned by Registry; human label and year are attributes, not the PK. |
-| Grain | One formally governed reporting/accounting period under a declared calendar and authority. It must not be conflated with event edition or assessment snapshot. |
+| Grain | One formally governed reporting/accounting period under a declared calendar and authority. It must not be conflated with event edition or evidence-package revision. |
 | Required fields | `fiscal_period_id`, label, calendar/system, start date, exclusive end date, lifecycle/status, governing authority/source, `recorded_at`, `recorded_by`, revision. |
-| Effective dating | The period interval is intrinsic. Corrections are revisioned and cannot silently reinterpret closed finance or assessment history. Overlaps/gaps must follow an explicit policy. |
-| Source ownership | Registry owns canonical period identity; Governance approves authority where required. Finance, Analytics, and SAT Evaluation reference it. |
+| Effective dating | The period interval is intrinsic. Corrections are revisioned and cannot silently reinterpret closed finance or released-evidence history. Overlaps/gaps must follow an explicit policy. |
+| Source ownership | Registry owns canonical period identity; Governance approves authority where required. Finance, Analytics, and SAT Interaction reference it. |
 | Audit requirements | Create, date/label correction, open/close/reopen state, supersession, and downstream impact are recorded. Changes after use require independent review. |
 | Public identifiers | An approved public label/code may be exposed; internal ID and workflow state remain internal unless explicitly projected. |
 | PII classification | Non-PII. Internal approval, close, and revision metadata may be restricted. |
@@ -84,7 +84,7 @@ The canonical core supplies stable references used across bounded contexts. It d
 - Organization taxonomy, hierarchy, recognition authority, and club extension rules.
 - Sport versus discipline/category/classification taxonomy and source authority.
 - Role policy representation and separation of appointment, affiliation, and permission.
-- Fiscal/calendar authority and relationship between fiscal, operational, competition, and assessment periods.
+- Fiscal/calendar authority and relationship between fiscal, operational, competition, and evidence-reporting periods.
 - Public-identifier need, lifecycle, enumeration risk, and projection approval for each entity.
 
 These questions must be resolved through scoped issues and accepted ADR/schema reviews before migrations are written.

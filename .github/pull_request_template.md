@@ -40,13 +40,13 @@ Answer yes/no and explain workload, validation, exception, and automation tradeo
 
 Answer yes/no and describe roles, organizations, objects, fields, state transitions, and negative tests.
 
-### Does this PR affect SAT calculation logic?
+### Does this PR affect criteria-informed work or evidence readiness?
 
-Answer yes/no and identify source authority, population, eligibility, exclusions, rounding, score bands, lineage, snapshots, and regression evidence.
+Answer yes/no and identify criterion/source edition, workflow/evidence mapping owner, period/population, gaps/exclusions, source revisions, scoped reports/package manifests, and regression evidence. Confirm that evidence presence/completeness is not an assessment score, pass/fail verdict, or certification.
 
 ## Verification
 
-List commands and results. Include permission, migration, data-quality, indicator, snapshot, and staff-touch tests where relevant.
+List commands and results. Include permission, migration, data-quality, readiness/report, package-integrity, and staff-touch tests where relevant.
 
 ## Independent review
 

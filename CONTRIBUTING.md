@@ -27,7 +27,7 @@ An independent reviewer does not need to write code. Useful review areas include
 - data-quality controls and lineage;
 - accessibility and staff workload;
 - testing strategy;
-- SAT indicator verification; and
+- criteria-to-evidence mapping and report verification; and
 - documentation accuracy and internal consistency.
 
 Use this workflow:
@@ -47,7 +47,7 @@ Use this workflow:
 
 | Severity | Meaning |
 | --- | --- |
-| Critical | Enables severe security, privacy, official-record, or assessment-integrity harm; blocks release or assessment close. |
+| Critical | Enables severe security, privacy, official-record, or evidence-integrity harm; blocks release or the affected evidence package. |
 | High | Likely material harm or loss of a required control; remediation is required before the affected capability is relied upon. |
 | Medium | Meaningful weakness with limited likelihood, scope, or workaround. |
 | Low | Minor robustness, clarity, or maintainability weakness. |

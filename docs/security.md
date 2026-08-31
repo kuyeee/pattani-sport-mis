@@ -5,14 +5,16 @@ This document states required security properties. The systematic threat invento
 ## Security objectives
 
 - Prevent unauthorized cross-person and cross-organization access.
-- Preserve integrity of identity resolutions, official results, audit events, derived indicators, and assessment snapshots.
+- Preserve integrity of identity resolutions, official results, audit events, readiness mappings, management reports, and released evidence packages.
 - Protect PII, authentication material, and QR credentials from disclosure.
 - Make privileged and integrity-relevant actions attributable and reviewable.
 - Fail safely under malformed imports, replay, concurrency, and partial outages.
 
 ## Authentication and sessions
 
-The authentication provider is undecided. Any design must support strong credential handling, administrative multi-factor authentication, short-lived sessions appropriate to risk, revocation, session rotation after privilege changes, secure cookie/token storage, rate limiting, and safe recovery. Authentication credentials and raw recovery or QR tokens must never appear in logs.
+M0.2 proposes a provider-neutral account/session adapter using Laravel's authentication/session boundary. First-party credentials and OIDC remain options; no provider is selected without hosting and identity requirements. The detailed proposal, MFA/recovery/session rules, and open gates are in [ADR-0007](decisions/0007-authentication-and-authorization.md) and [authentication-authorization.md](authentication-authorization.md). The decision remains `Proposed` pending independent review and implementation evidence.
+
+Any design must support strong credential handling, privileged multi-factor authentication, short-lived sessions appropriate to risk, revocation, session rotation after privilege changes, secure cookie/token storage, rate limiting, and safe recovery. Authentication credentials and raw recovery or QR tokens must never appear in logs.
 
 ## Authorization
 
@@ -39,9 +41,9 @@ QR payloads must use high-entropy, short-lived or purpose-limited opaque values;
 
 ## Integrity and audit
 
-Official results, identity merges, permission changes, import promotion, indicator rules, and assessment close/revision require attributable state transitions. Audit events are append-oriented, access-controlled, time-synchronized, monitored, and protected from application-admin alteration where feasible.
+Official results, identity merges, permission changes, import promotion, criterion/evidence mapping changes, and package release/supersession require attributable state transitions. Audit events are append-oriented, access-controlled, time-synchronized, monitored, and protected from application-admin alteration where feasible.
 
-Snapshots include deterministic content identity, rule versions, exclusions, rounding, and approval. A new revision supersedes rather than mutates a closed snapshot.
+Released evidence packages record content identity, criterion/requirement/source versions, disclosed fields, gaps, recipient/purpose and release authority. A new package or attributable correction/redaction notice supersedes rather than silently rewrites release history. A complete package is not a passed criterion or assessment verdict.
 
 ## Logging and monitoring
 
