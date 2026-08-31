@@ -1,8 +1,10 @@
 # M0.2 Author Verification Record
 
+Historical record for commit `8526bbc`. The later user-confirmed product-scope correction is recorded in [scope-readiness-verification.md](scope-readiness-verification.md); its checks and scope take precedence for the updated PR. Original results below are preserved, not rewritten as new evidence.
+
 - **Date:** 2026-08-31
 - **Scope:** Documentation and repository-policy changes for #12, #13, #17, #18, #19, #20
-- **Baseline:** M0.1 commit `d48e3a2`; proposed change is the commit containing this record
+- **Baseline:** M0.1 commit `d48e3a2`; verified proposed change was `8526bbc`
 - **Reviewer:** Change author; not an independent security or architecture reviewer
 - **Result:** Repository checks pass; runtime acceptance and independent review remain pending
 

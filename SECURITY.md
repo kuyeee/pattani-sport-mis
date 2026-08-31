@@ -18,7 +18,7 @@ Examples that must not be reported publicly include:
 - SQL injection or remote code execution;
 - QR credential forgery;
 - privilege escalation; and
-- a weakness that permits audit-log, official-result, or assessment-snapshot tampering.
+- a weakness that permits audit-log, official-result, or released-evidence-package tampering.
 
 Public issues are appropriate for non-confidential hardening suggestions that do not disclose a practical exploit, sensitive configuration, production data, or a path that would enable abuse. When uncertain, use private reporting.
 

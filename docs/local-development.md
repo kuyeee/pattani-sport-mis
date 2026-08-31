@@ -90,7 +90,7 @@ git diff --check
 - The reset target is resolved and shown before destructive action; no broad path, user directory, repository root, or unresolved variable can be deleted.
 - It removes only named generated containers/volumes/state, recreates schema through ordered migrations, loads deterministic idempotent/reset-first synthetic fixtures, and leaves source files unchanged.
 - Fixtures contain at least Synthetic Club Amber and Synthetic Club Violet for authorization isolation, but no real-looking person/contact identifiers.
-- Seeds never fabricate authoritative SAT criteria/results, manual scores, official competition results, finance/welfare decisions, or a bypassed “valid” canonical state.
+- Seeds never fabricate authoritative SAT criteria, assessment scores/verdicts, official competition results, finance/welfare decisions, or a bypassed “valid” canonical state. Synthetic readiness examples demonstrate missing/linked evidence only; they do not invent real criteria.
 
 ## Clean-checkout acceptance exercise
 

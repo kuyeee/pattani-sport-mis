@@ -32,7 +32,7 @@ Dependency advisory checks may need network access to public advisory services. 
 - Browser tests use the real HTTP/session/CSRF boundary and PostgreSQL, with outbound email/messages routed only to local sinks.
 - CI uses ephemeral synthetic services. GitHub Actions may execute source checks but cannot schedule or process MIS operations.
 
-SQLite cannot be the only evidence for constraints, migration behavior, transactions, authorization queries, or indicators.
+SQLite cannot be the only evidence for constraints, migration behavior, transactions, authorization queries, or management-report/readiness queries.
 
 ## Suite ownership and minimum cases
 
@@ -60,9 +60,11 @@ Every high-risk command verifies actor/grant/scope, target/command, decision/out
 
 Use only generated synthetic valid, invalid, duplicate, malformed, reordered, retried, interrupted, oversized, and formula-like inputs. Verify quarantine, limits, identity ambiguity, per-item outcome, atomic promotion, idempotency, totals, reconciliation, safe errors, rule versions, severities, remediation, and reopen behavior.
 
-### Indicators and snapshots
+### Readiness, management reports and evidence packages
 
-No indicator is released without independently reviewed expected values covering rule/source version, population, denominator, eligibility, exclusions, missing data, double-counting, temporal boundary, intermediate values, rounding/bands, source lineage, deterministic recomputation, and immutable close/revision behavior. An unresolved Critical data-quality finding blocks snapshot close.
+Use the contract in [assessment-readiness.md](assessment-readiness.md). Tests cover criterion/source edition, local requirement version, population/period, explicit applicability/exclusions, missing/stale/conflicting evidence, duplicate prevention, source correction, repeatable management counts, and safe rounding where used. Validate object/field/purpose/recipient authorization, source-revision manifests and superseding package/correction history.
+
+Assert that a `linked` or complete evidence set never becomes a passed criterion, assessment score or certification. Unresolved Critical integrity/privacy findings block release of the affected package as reliable evidence; incomplete working reports remain clearly labeled. No assessment-close engine, official scoring fixture, or live feature is introduced by this test plan.
 
 ### Browser, accessibility, and staff workload
 
@@ -94,7 +96,7 @@ The pull request or release record includes:
 - migration/restore/reconciliation measurements where applicable;
 - accessibility/manual evidence and known limitations;
 - dependency/container audit results and disposition; and
-- required architecture/independent-review decision for identity, authorization, database migration, finance, welfare, official results, QR, indicators, or snapshots.
+- required architecture/independent-review decision for identity, authorization, database migration, finance, welfare, official results, QR, criterion/evidence mappings, or released packages.
 
 Do not publish secrets, production topology, vulnerable exploit detail, operational PII, database contents, or raw security tokens as evidence.
 
@@ -102,7 +104,7 @@ Do not publish secrets, production topology, vulnerable exploit detail, operatio
 
 - A failing required test blocks the affected change. A Critical security/data-quality failure blocks merge or release.
 - Retry cannot turn a nondeterministic result into a pass. A quarantined flaky test needs an owner, linked issue, reason, affected risk, expiry, and replacement release gate.
-- No aggregate coverage threshold is asserted before executable code exists. Later thresholds supplement—never replace—mandatory critical command, permission, migration, audit, and indicator matrices.
+- No aggregate coverage threshold is asserted before executable code exists. Later thresholds supplement—never replace—mandatory critical command, permission, migration, audit, and readiness/report matrices.
 - An audit finding closes only after independent verification or a regression test demonstrates remediation.
 
 ## Current limitation

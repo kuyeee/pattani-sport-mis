@@ -2,6 +2,10 @@
 
 This roadmap describes sequencing, not a delivery promise. Each phase requires separate authorization and review.
 
+## Product boundary
+
+The user-confirmed direction is [assessment-ready association management](docs/assessment-readiness.md): criteria inform everyday work, evidence capture, gap visibility and reports. This roadmap does not authorize assessment scoring, verdicts, certification or an assessor portal. See [ADR-0009](docs/decisions/0009-assessment-ready-management-scope.md).
+
 ## Phase 0 — Public audit and contribution baseline
 
 - governance and contributor workflow;
@@ -68,7 +72,7 @@ See [the M0.2 decision map](docs/technology-runtime.md) and ADRs 0003–0008. Al
 3. **Training and competition operations:** verified participation, official results, and operational workflows.
 4. **Registration and QR controls:** revocable credentials, check-in integrity, and offline reconciliation.
 5. **Finance and welfare governance:** controlled records, approvals, and privacy-sensitive workflows.
-6. **SAT evaluation:** versioned rules, lineage, explainability, and immutable assessment snapshots.
+6. **Evidence readiness and reporting:** versioned criterion references mapped to operational work, missing-evidence visibility, management summaries and traceable recipient-scoped evidence packages; no scores or assessment verdicts.
 7. **Public projections:** privacy-reviewed publication contracts derived from canonical data.
 
 No future feature should begin solely because it appears here. The relevant scope, source authority, risks, acceptance criteria, and independent-review needs must first be approved.

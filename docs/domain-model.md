@@ -68,19 +68,25 @@ A restricted record describing authorized funding decisions and accounting refer
 
 A highly restricted case or benefit record. Public projections must not reveal case existence unless an explicit lawful policy permits it.
 
-## Evaluation
+## Assessment readiness and evidence
 
-### IndicatorDefinition
+These concepts support management and evidence preparation, not assessment scores, verdicts or certification. [The readiness contract](assessment-readiness.md) defines their boundaries.
 
-A versioned definition containing source authority, population, eligibility, exclusions, aggregation, rounding, score bands, and effective period.
+### CriterionReference
 
-### IndicatorObservation
+SAT Interaction owns a reference to the authoritative source, edition, clause and effective period. It does not invent scoring rules or store a second copy of operational facts.
 
-A derived result linked to a definition version, assessment period, input lineage, validation status, and calculation evidence.
+### ReadinessRequirement and EvidenceLink
 
-### AssessmentSnapshot
+Governance owns a versioned local mapping from a criterion reference to an operational workflow, evidence type, responsible context and period. An EvidenceLink points from that requirement to the owning record/document revision with scope, purpose and attribution. Source content remains with its existing owner.
 
-An immutable close package containing input references or content hashes, semantic/rule versions, exclusions, results, rounding, approver, close time, and revision relationship.
+### ReadinessObservation
+
+Data Quality owns derived completeness findings for a requirement version, inspected population/period and source revisions. Statuses such as missing, linked, needs attention and not applicable express evidence state, not a criterion pass/fail or assessment outcome.
+
+### EvidencePackage
+
+SAT Interaction owns a recipient/purpose-scoped manifest of criterion, report and evidence references, source versions, content identities, release authority and supersession history. A released package records what was shared; later corrections do not silently replace it. It is not an assessment-close snapshot.
 
 ## Audit
 
@@ -95,4 +101,4 @@ An append-oriented record of a security- or integrity-relevant action containing
 - Temporal validity and system timestamps are distinct.
 - Derived data never replaces operational facts.
 - A public projection is an explicit contract, not a filtered internal object by convention.
-- Destructive merge, correction, and snapshot revision actions require traceable authority.
+- Destructive merge, source correction, and released-package supersession actions require traceable authority.

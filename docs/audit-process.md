@@ -32,7 +32,7 @@ Use `Critical`, `High`, `Medium`, `Low`, or `Informational` from `CONTRIBUTING.m
 
 ### 6. Create remediation tasks
 
-Assign an owner and acceptance evidence. Separate unrelated fixes. Define whether the finding blocks merge, release, publication, import promotion, or assessment close. Record accepted residual risk and authority explicitly.
+Assign an owner and acceptance evidence. Separate unrelated fixes. Define whether the finding blocks merge, release, publication, import promotion, or evidence-package release. Record accepted residual risk and authority explicitly.
 
 ### 7. Implement fixes
 

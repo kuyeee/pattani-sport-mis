@@ -17,7 +17,7 @@ The application comparison targets are Laravel 13/PHP 8.5, NestJS 12/Node.js 24 
 
 Use temporary generic probe records, not Person, Membership, Competition, Finance, Welfare, QR, or SAT schemas. A probe may have an opaque identifier, synthetic scope label, revision counter, bounded interval, and a small versioned metadata object. A synthetic principal is a stub, not a real account or provider integration.
 
-Synthetic Club Amber and Synthetic Club Violet identify scope labels only. No real names, contact details, government identifiers, production exports, actual criteria, official results, or private endpoints enter the exercise. Fixtures are deterministic and discarded in an isolated environment after evidence is collected.
+Synthetic Club Amber and Synthetic Club Violet identify scope labels only. No real names, contact details, government identifiers, production exports, actual criteria, official results, or private endpoints enter the exercise. Readiness probes use deliberately generic requirements and must not calculate assessment scores or imply criterion compliance. Fixtures are deterministic and discarded in an isolated environment after evidence is collected.
 
 ## Representative non-feature test matrix
 
@@ -37,7 +37,7 @@ Synthetic Club Amber and Synthetic Club Violet identify scope labels only. No re
 | Backup/restore and provider exit | Recovery/portability | Encrypted synthetic backup restored in a second isolated target; counts/checksums, measured recovery point/time | Not run |
 | Dependency/container audit | Supply chain | Lockfile and image provenance, advisories, timestamp, disposition; unavailable audit is not a pass | Not run |
 
-Each row maps to [test-architecture.md](test-architecture.md). Generic probes establish testing mechanics only; they cannot satisfy future domain-specific permission, migration, official-result, indicator, or snapshot tests.
+Each row maps to [test-architecture.md](test-architecture.md). Generic probes establish testing mechanics only; they cannot satisfy future domain-specific permission, migration, official-result, readiness-report, or package-integrity tests.
 
 ## Provider design evidence (no provider implementation)
 

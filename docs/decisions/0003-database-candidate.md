@@ -7,7 +7,7 @@
 
 ## Context
 
-The canonical MIS needs enforceable referential and temporal integrity, attributable corrections, safe concurrency, semantic projections, lineage, and immutable assessment snapshots. The database is part of the correctness boundary, not interchangeable storage behind the ORM.
+The canonical MIS needs enforceable referential and temporal integrity, attributable corrections, safe concurrency, semantic projections, source traceability, and stable released-evidence manifests. The database is part of the correctness boundary, not interchangeable storage behind the ORM.
 
 The production hosting provider, recovery objectives, and operator ownership have not been supplied. The selected engine is therefore a proposed portable baseline rather than a claim that the current host can run it.
 

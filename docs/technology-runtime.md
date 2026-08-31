@@ -6,6 +6,10 @@
 - **Scope:** Issues #12, #13, #17, #18, #19, and #20
 - **Non-goals:** Framework scaffold, feature code, database provisioning or migration, production deployment, or contact with legacy systems
 
+## Product scope clarification
+
+[ADR-0009](decisions/0009-assessment-ready-management-scope.md) records the user-confirmed assessment-ready management boundary. Retain criterion-to-work/evidence mappings, gap visibility and reports; do not implement assessment scores, verdicts or certification. [Assessment readiness](assessment-readiness.md) supplies the contract. This does not change the proposed stack or authorize any feature.
+
 ## Outcome
 
 M0.2 selects a coherent target for review and technical validation:

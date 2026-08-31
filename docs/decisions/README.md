@@ -24,3 +24,4 @@ Statuses are `Proposed`, `Accepted`, `Superseded`, or `Rejected`. Accepted recor
 - [ADR-0006: Laravel migrations with PostgreSQL forward-recovery policy](0006-migration-framework-and-safety.md) — Proposed
 - [ADR-0007: Provider-neutral session authentication and contextual authorization](0007-authentication-and-authorization.md) — Proposed
 - [ADR-0008: Composer-led risk-based test toolchain](0008-test-toolchain.md) — Proposed
+- [ADR-0009: Assessment-ready management, not an assessment engine](0009-assessment-ready-management-scope.md) — Proposed; user-confirmed product direction

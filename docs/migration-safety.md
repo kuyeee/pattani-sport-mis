@@ -60,7 +60,7 @@ Long scans, validations, and backfills must not hold an avoidable blocking lock.
 4. **Cut over:** change reads/writes only after compatibility, authorization, audit, and reconciliation gates pass.
 5. **Contract:** remove the old path in a later release after the compatibility window, recovery gate, and independent review.
 
-Each stage is separately deployable and has a forward-recovery route. High-risk identity, authorization, finance, welfare, official-result, QR, indicator, and snapshot changes require the architecture-review decision from `AGENTS.md`.
+Each stage is separately deployable and has a forward-recovery route. High-risk identity, authorization, finance, welfare, official-result, QR, criterion/evidence mapping, and released-package changes require the architecture-review decision from `AGENTS.md`.
 
 ## Failure and recovery semantics
 

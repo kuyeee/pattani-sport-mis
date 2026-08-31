@@ -74,7 +74,7 @@ A role grant is an explicit Identity-owned record with account, role, organizati
 
 Initial role vocabulary for policy design is:
 
-- **Association System Administrator:** runtime/account administration; no implicit right to alter official facts, assessment results, finance, or welfare records;
+- **Association System Administrator:** runtime/account administration; no implicit right to alter official facts, released evidence packages, finance, or welfare records;
 - **Security Administrator:** authenticator, session, grant, and security-response duties, separated from operational approval where practicable;
 - **Identity Steward:** controlled person/account link and identity-resolution commands;
 - **Association Operator/Reviewer:** explicitly assigned operational commands and review scopes;
@@ -91,7 +91,7 @@ A Governance-owned appointment describes a real-world governance relationship wi
 
 - Sensitive identity/contact, welfare, finance, credential, and security fields need explicit read/write rules; object access does not imply field access.
 - Closed, verified, superseded, or immutable records expose different commands from drafts. State transitions are domain commands, not arbitrary field updates.
-- Export, support, audit, assessment, and incident-response purposes are distinct when they imply different data access. Purpose is selected from an approved set and audited; free text cannot expand privilege.
+- Export, support, audit, assessment-evidence preparation, and incident-response purposes are distinct when they imply different data access. Purpose is selected from an approved set and audited; free text cannot expand privilege.
 - Derived or public projections have their own access contract and never inherit internal canonical-field access by accident.
 
 ## Synthetic two-club permission matrix

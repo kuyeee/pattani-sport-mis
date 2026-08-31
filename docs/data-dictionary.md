@@ -76,15 +76,19 @@ Detailed requirements are in [authentication-authorization.md](authentication-au
 | `FundingRecord` | Restricted funding fact | Approval and audit references; separate financial controls pending |
 | `WelfareRecord` | Highly sensitive welfare fact | Strict field permissions and retention policy required |
 
-## Evaluation and lineage
+## Assessment readiness and source traceability
 
-| Entity / field | Meaning | Key rules |
+These fields are conceptual management/evidence contracts, not a physical schema or scoring design. Source documents retain their original owner's classification. See [assessment-readiness.md](assessment-readiness.md).
+
+| Entity / field group | Canonical owner | Meaning and key rules |
 | --- | --- | --- |
-| `IndicatorDefinition.version` | Immutable rule version | Source, population, exclusions, aggregation, rounding, bands required |
-| `IndicatorObservation.value` | Derived indicator result | Never manually asserted as an operational fact |
-| `LineageEdge` | Link from output to source or intermediate input | Includes transformation/rule version |
-| `AssessmentSnapshot.snapshot_id` | Immutable assessment-close identity | Content/rule identity, close authority, and revision link required |
-| `AssessmentSnapshot.input_digest` | Integrity digest of closed inputs | Digest algorithm and canonicalization version recorded |
+| `CriterionReference` identifier, authority, source/document reference, edition, clause, effective period | SAT Interaction | Traceable source reference; Internal unless publication approved; no invented score/weight |
+| `ReadinessRequirement` identifier, version, criterion reference, workflow, evidence type, responsible context, period and applicability reason | Governance | Attributable local interpretation; versioned; does not rewrite the external criterion or imply compliance |
+| `EvidenceLink` requirement/source identifiers and versions, organization, purpose, actor, time, supersession | Governance owns link; operational context owns referenced content | Sensitive when revealing restricted facts; permission checked at reference and export; no duplicate canonical document |
+| `ReadinessObservation` requirement version, source population/period/revisions, status, missing items, exclusions, run time and rule version | Data Quality | Derived evidence state, not assessment score or pass/fail; unauthorized source existence must not leak |
+| Report definition/version, populations, aggregates, exclusions, rounding if applicable and source references | Analytics | Management read model; reproducible; coverage is not a compliance percentage |
+| `EvidencePackage` identifier, recipient, purpose, period, criterion/source/report versions, manifest, content identity and release/supersession metadata | SAT Interaction | Classification inherits sensitive contents; stable released manifest; no assessment-close semantics |
+| Source/lineage edge for a report or observation | Analytics or Data Quality, respectively | Owned derived metadata linking to operational source versions; cannot alter the source |
 
 ## Classification legend
 

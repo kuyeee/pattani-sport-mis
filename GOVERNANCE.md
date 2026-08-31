@@ -9,13 +9,13 @@ This document defines how public collaboration and technical decisions are manag
 - **Maintainers** steward repository settings, scope, releases, access, and final merge decisions.
 - **Contributors** propose code, documentation, tests, research, or remediation.
 - **Independent reviewers** evaluate a bounded scope and record evidence-based findings without needing to implement changes.
-- **Domain reviewers** validate sports-management and assessment meaning; they do not replace security, privacy, or engineering review.
+- **Domain reviewers** validate sports-management and criterion/evidence meaning; they do not replace security, privacy, or engineering review.
 
 A person may hold more than one role, but critical reviews should be performed by someone other than the primary author whenever practicable.
 
 ## Decision making
 
-Routine, reversible changes are decided through pull-request review. Durable choices that change system boundaries, canonical ownership, security posture, data retention, public projections, or assessment semantics require an architecture decision record in `docs/decisions/`.
+Routine, reversible changes are decided through pull-request review. Durable choices that change system boundaries, canonical ownership, security posture, data retention, public projections, or criterion/evidence semantics require an architecture decision record in `docs/decisions/`.
 
 Maintainers decide by documented consensus when possible. If consensus is not reached, the responsible maintainer records the decision, alternatives, evidence, dissent, and conditions for reconsideration.
 

@@ -2,6 +2,8 @@
 
 This matrix is the central index for independent review. Each review must have a bounded issue, evidence, findings, and verification. Replace `Not reviewed` only when a named reviewer records evidence. Link confidential vulnerabilities privately rather than exposing them here.
 
+Issue #24 and [ADR-0009](docs/decisions/0009-assessment-ready-management-scope.md) realign the former assessment-engine topics to criterion-informed management/evidence readiness. Topic changes below are scope corrections, not completed reviews or verified remediation; previous issues remain open with their history intact.
+
 ## Status legend
 
 | Status | Meaning |
@@ -35,7 +37,7 @@ This matrix is the central index for independent review. Each review must have a
 | [ ] Referential integrity review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Effective-dating review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Historical-data review | Not reviewed | — | — | — | — | Not applicable |
-| [ ] Snapshot immutability review | Not reviewed | — | — | — | — | Not applicable |
+| [ ] Released-package manifest and correction-history review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Migration safety review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Index review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Duplicate-data risk review | Not reviewed | — | — | — | — | Not applicable |
@@ -90,20 +92,20 @@ This matrix is the central index for independent review. Each review must have a
 | [ ] Official-result integrity review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Data-lineage review | Not reviewed | — | — | — | — | Not applicable |
 
-## SAT Evaluation
+## Criteria and Evidence Readiness
 
 | Review item | Status | Reviewer | Review date | Issue or PR reference | Findings | Resolution status |
 | --- | --- | --- | --- | --- | --- | --- |
-| [ ] Indicator source review | Not reviewed | — | — | — | — | Not applicable |
+| [ ] Criterion source/edition and local interpretation review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Population-definition review | Not reviewed | — | — | — | — | Not applicable |
-| [ ] Eligibility-rule review | Not reviewed | — | — | — | — | Not applicable |
+| [ ] Requirement applicability and evidence-mapping review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Exclusion-rule review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Historical-comparison review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Rounding-rule review | Not reviewed | — | — | — | — | Not applicable |
-| [ ] Score-band review | Not reviewed | — | — | — | — | Not applicable |
+| [ ] Coverage-not-compliance and missing-evidence visibility review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Double-count prevention review | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Explainability review | Not reviewed | — | — | — | — | Not applicable |
-| [ ] Assessment snapshot review | Not reviewed | — | — | — | — | Not applicable |
+| [ ] Evidence-package authorization and source-version review | Not reviewed | — | — | — | — | Not applicable |
 
 ## QR and Registration
 
@@ -137,7 +139,7 @@ This matrix is the central index for independent review. Each review must have a
 | [ ] Integration tests | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Permission regression tests | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Data-quality regression tests | Not reviewed | — | — | — | — | Not applicable |
-| [ ] Indicator regression tests | Not reviewed | — | — | — | — | Not applicable |
+| [ ] Readiness/report and evidence-package regression tests | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Migration tests | Not reviewed | — | — | — | — | Not applicable |
 | [ ] Staff-touch tests | Not reviewed | — | — | — | — | Not applicable |
 | [ ] End-to-end tests | Not reviewed | — | — | — | — | Not applicable |

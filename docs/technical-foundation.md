@@ -15,11 +15,13 @@ M0.1 defines the smallest technical foundation needed to make later implementati
 
 These selections remain `Proposed`, not `Accepted`: no hosting inventory or representative application/database/runtime spike is available, and the current evidence workstation lacks PHP, Composer, PostgreSQL tooling, and a container runtime. M0.2 narrows the target for validation; it does not waive the decision gates below or authorize scaffolding, migrations, features, or production deployment.
 
+The user-confirmed boundary in [assessment-readiness.md](assessment-readiness.md) uses criteria to inform work and evidence readiness, not a scoring engine. Earlier references to internal assessment calculations/close are replaced by [ADR-0009](decisions/0009-assessment-ready-management-scope.md).
+
 ## Project model
 
 Pattani Sport MIS is a **greenfield standalone MIS**. It has an independent runtime, database, deployment lifecycle, credentials, backups, and operating procedures. It must not connect to or mutate the legacy `pattanisport` production runtime or database.
 
-The public GitHub repository is for source code, issues, pull requests, documentation, tests, and peer review. Repository automation may validate repository changes, but GitHub Actions must not act as an MIS runtime, scheduler, queue worker, assessment processor, or other business-process engine.
+The public GitHub repository is for source code, issues, pull requests, documentation, tests, and peer review. Repository automation may validate repository changes, but GitHub Actions must not act as an MIS runtime, scheduler, queue worker, evidence-export processor, or other business-process engine.
 
 Deployment must be repeatable outside GitHub and must separate local, test, staging, and production configuration. No production design is approved by this specification.
 
@@ -127,7 +129,7 @@ A PWA may be proposed later if evidence shows material benefit. Offline writes, 
 
 Background jobs, if later required, run through a worker deployed with the MIS runtime and backed by an approved local/runtime queue mechanism. The design must define ownership, idempotency, retry limit, backoff, dead-letter or exception workflow, visibility, authorization context, and audit correlation.
 
-GitHub Actions must never serve as the business queue or execute registration, import, notification, evaluation, snapshot, finance, welfare, or other operational jobs.
+GitHub Actions must never serve as the business queue or execute registration, import, notification, readiness reporting, evidence export, finance, welfare, or other operational jobs.
 
 ## Security baseline
 
@@ -136,7 +138,7 @@ GitHub Actions must never serve as the business queue or execute registration, i
 - Use least-privilege database and worker identities.
 - Keep secrets outside source control and logs.
 - Validate and stage hostile imports before canonical promotion.
-- Audit high-risk commands, privilege changes, verification, imports, and assessment actions.
+- Audit high-risk commands, privilege changes, verification, imports, and evidence-package actions.
 - Apply the threat model and independent-review rules before implementation.
 
 ## Migration baseline
@@ -163,6 +165,6 @@ Before accepting an application or database ADR, reviewers need:
 - What recovery objectives and expected data/traffic volumes apply?
 - Which authentication integration and identity assurance levels are required?
 - Which staff workflows need rich client behavior or offline capability?
-- What authoritative SAT specifications and historical source evidence will later govern evaluation?
+- Which authoritative criterion editions and source evidence should inform ordinary workflows, local readiness requirements and scoped reports?
 
 Until these questions have evidence and independent review, the M0.2 selections remain proposed rather than accepted implementation authority.

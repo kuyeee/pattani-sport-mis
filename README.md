@@ -1,16 +1,17 @@
 # Pattani Sport MIS
 
-Pattani Sport MIS is a greenfield management information system for sports-association governance, operational records, and auditable quality assessment. This repository is independent from the legacy `pattanisport` system.
+Pattani Sport MIS is a greenfield internal management information system for sports-association operations, governance, records, and evidence readiness. Assessment criteria inform workflow and data design so the association can prepare for assessment; the MIS does not calculate assessment scores, issue verdicts, or certify compliance. This repository is independent from the legacy `pattanisport` system.
 
 This public repository is for source control, specifications, issues, pull requests, review, and contributor collaboration. It is not a production runtime, a production database, or a business-process engine. Never add real member, athlete, staff, club, welfare, finance, or credential data.
 
 ## Current status
 
-The project is establishing its audit baseline and proposed M0.2 technology/runtime decisions. Membership, QR registration, training, competition, finance, welfare, and SAT evaluation features are intentionally not implemented yet.
+The project is establishing its technical baseline and proposed M0.2 technology/runtime decisions. Membership, QR registration, training, competition, finance, welfare, and evidence-readiness features are not implemented. A scoring/assessment engine is outside the product scope, not a planned later phase.
 
 Start with:
 
 - [Architecture](docs/architecture.md)
+- [Assessment-ready management scope](docs/assessment-readiness.md)
 - [Domain model](docs/domain-model.md)
 - [Data dictionary](docs/data-dictionary.md)
 - [Privacy boundary](docs/privacy.md)
@@ -30,11 +31,12 @@ Start with:
 ## Core architecture principles
 
 - A canonical record has one declared source of truth.
-- Raw operational facts are preserved separately from semantic interpretations and derived indicators.
-- Historical records use explicit effective dates; assessment snapshots are immutable.
+- Raw operational facts are preserved separately from readiness findings and derived management reports.
+- Historical records use explicit effective dates; released evidence packages preserve source revisions and disclosure history.
 - Organization scope and field permissions are enforced server-side.
 - Public projections are deliberately smaller than internal records.
-- Every derived assessment result must be traceable to source facts, rules, and a versioned snapshot.
+- Criteria references map to ordinary work and evidence; evidence completeness never constitutes an assessment verdict.
+- Reports and evidence packages are traceable to their source facts, requirement versions, period and authorized scope.
 
 ## Independent Review and Audit
 
@@ -46,9 +48,9 @@ The project welcomes independent review from:
 - data scientists and QA engineers;
 - accessibility specialists;
 - sports-management specialists; and
-- researchers familiar with sports-association quality assessment.
+- people familiar with association operations and assessment evidence requirements.
 
-You do not need to implement code to contribute. Reviews of specifications, tests, data models, threat assumptions, indicator definitions, and documented findings are valuable contributions.
+You do not need to implement code to contribute. Reviews of specifications, tests, data models, threat assumptions, evidence requirements, and documented findings are valuable contributions.
 
 Use the central [Audit Matrix](AUDIT.md), follow the [audit process](docs/audit-process.md), and consult the [reviewer guide](docs/reviewer-guide.md). Open or join an [`audit` issue](https://github.com/kuyeee/pattani-sport-mis/issues?q=is%3Aissue+label%3Aaudit) for a bounded review. Security findings that could enable an attack must not be posted publicly; follow [SECURITY.md](SECURITY.md).
 

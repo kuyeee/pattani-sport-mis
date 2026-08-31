@@ -7,7 +7,7 @@
 
 ## Context
 
-The repository needs one contributor and pull-request entry point while retaining focused suites and release gates. Database, authorization, audit, migration, and indicator correctness cannot be demonstrated by unit tests alone.
+The repository needs one contributor and pull-request entry point while retaining focused suites and release gates. Database, authorization, audit, migration, and evidence/report correctness cannot be demonstrated by unit tests alone.
 
 ## Decision
 
