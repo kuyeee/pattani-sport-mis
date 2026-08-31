@@ -1,55 +1,85 @@
-# ADR-0004: Application stack candidate
+# ADR-0004: Laravel server-first application stack
 
 - **Status:** Proposed
 - **Decision date:** 2026-08-28
-- **Decision:** Open—evaluate maintained, opinionated PHP, TypeScript, and Python candidates
-- **Required review:** Architecture, security, testing, operations, accessibility, and contributor experience
+- **Decision:** Laravel 13 on PHP 8.5 with a server-rendered, progressively enhanced interface
+- **Required review:** Independent architecture, security, testing, operations, accessibility, and contributor-experience review
 
 ## Context
 
-The initial modular monolith needs strong web security defaults, database migrations, transactions, authorization, background work, testing, and a responsive staff interface. Current hosting constraints and maintainer proficiency are unknown. No framework scaffold may be committed before this decision is accepted.
+The first implementation is a modular monolith for governed, form- and workflow-heavy operations. It needs conventional HTTP security controls, transactions, migrations, authorization policies, background-work support, tests, and a responsive interface without introducing separate API and browser runtimes by default.
 
-## Candidates
+No framework spike or production-host validation has been completed. This ADR selects the target for that validation and does not authorize scaffolding or a domain feature.
 
-The named examples are evaluation anchors, not selections. Exact supported versions and dependency policies are required in the final decision.
+## Decision
 
-| Candidate | Advantages | Risks | Operational burden | Testing support | Contributor accessibility | Deployment considerations |
-| --- | --- | --- | --- | --- | --- | --- |
-| Modern PHP framework (for example, Laravel or Symfony) with server-rendered/hybrid UI | Opinionated web stack, mature validation/auth/migration/job ecosystems, conventional hosting options, productive form workflows | Framework conventions can hide cross-module coupling; worker availability and dependency discipline must be verified | Often low for web requests; workers, scheduler, cache, and deployment atomics still need supervision | Mature unit, feature, HTTP, database, queue, and browser tooling | Good for contributors familiar with common web hosting; PHP/extensions and package versions must be scripted | May fit shared/VPS/managed PHP hosting; confirm process workers, CLI, storage, TLS, and zero/low-downtime migration support |
-| Node.js + TypeScript framework (for example, NestJS) with server-rendered or hybrid frontend | Shared language across client/server, strong type tooling, explicit modules/dependency injection, broad contributor ecosystem | Large dependency graph, runtime validation still required, ORM/migration choice can fragment conventions | Requires supported Node runtime, process supervisor, build artifacts, worker strategy, and dependency patching | Mature unit, contract, HTTP, integration, browser, and type-check tooling | Good for TypeScript contributors; setup must pin runtime/package manager and avoid frontend complexity by default | Confirm long-running processes, memory, build pipeline, reverse proxy, persistent storage, and runtime worker support |
-| Python framework (for example, Django) with server-rendered/hybrid UI | Mature security and ORM/migration conventions, strong admin/form/testing ecosystem, close fit with future data-quality tooling | Team may overuse framework admin for unsafe workflows; async/worker choices and typing policy require discipline | Requires Python service/process manager, static assets, worker choice, dependency/environment management | Mature unit, property, database, HTTP, browser, and data-quality testing | Good for backend/data contributors; native/system dependencies and environments must be repeatable | Confirm WSGI/ASGI hosting, process supervisor, build/dependency support, static/media handling, and worker operation |
+Select this proposed baseline:
 
-## Evaluation requirements
+- Laravel 13.x at the latest compatible patch release;
+- PHP 8.5.x at the latest security-supported patch release;
+- Composer 2 with committed `composer.lock` and platform requirements;
+- Blade-rendered semantic HTML as the default interface, with small progressive enhancements when a tested staff journey needs them;
+- PostgreSQL 18 as selected by [ADR-0003](0003-database-candidate.md);
+- Node.js 24 LTS and npm only for pinned asset, browser-test, and development tooling—not as the production application runtime; and
+- a portable Linux OCI image/process contract described in [the runtime profile](../runtime-profile.md).
 
-Each candidate spike must demonstrate, using synthetic data only:
+Laravel 13 was released on 2026-03-17, supports PHP 8.3–8.5, and lists security fixes through 2028-03-17. PHP 8.5 has upstream security support through 2029-12-31. Node.js 24 is an LTS line used here only for build tooling. Patch levels are updated deliberately from lockfiles and verified before deployment rather than frozen to the evidence-date patch forever.
 
-- repeatable clean local setup and one test command;
-- module dependency enforcement approach;
-- one transaction with database constraints and concurrency behavior;
-- migration forward test and documented recovery;
-- organization/object/field authorization test pattern;
-- audited high-risk command pattern without logging secrets or PII;
-- local runtime worker with retry/idempotency behavior;
-- responsive accessible form and error behavior;
-- dependency/security update workflow; and
-- deploy, backup, restore, and rollback/recovery compatibility with the actual host.
+The server remains authoritative for validation, authorization, state transitions, and data integrity. A full SPA, public application API, Redis, search service, object store, and message broker are not baseline components. Each requires measured need and a reviewed decision.
 
-## Risks common to all candidates
+## Why this stack
 
-- A framework cannot replace domain boundaries or database constraints.
-- Generated defaults may expose fields, permit mass assignment, or create competing sources of truth.
-- Authentication packages do not define organization and field authorization.
-- An ORM does not remove the need to understand transactions, indexes, migrations, and query scope.
-- An easy local setup may hide production worker, storage, backup, or TLS limitations.
+- One opinionated application framework covers HTTP, policies, sessions, migrations, queues, and testing for a small operating team.
+- A server-first interface keeps authentication and authorization in one trusted boundary and fits the expected administrative workflows.
+- PHP-FPM behind a reverse proxy has a portable process model, while separate worker and scheduler processes remain available when approved workflows require them.
+- Composer lockfiles and framework support windows make dependency state and maintenance responsibility explicit.
 
-## Open questions
+Framework conventions do not override module ownership, canonical source-of-truth rules, PostgreSQL constraints, field-level authorization, audit requirements, or independent review.
 
-- Which stacks can current maintainers operate, patch, and debug?
-- Which runtimes and persistent processes does hosting support?
-- Is server-rendered or hybrid interaction sufficient for priority staff journeys?
-- Which authentication integration is required?
-- What dependency update and supported-version policy can be sustained?
+## Alternatives considered
 
-## Decision rule
+### NestJS 12 with TypeScript on Node.js 24 LTS
 
-Accept one stack only after hosting evidence and comparable spikes are reviewed. Record rejected alternatives, version/runtime choices, operational owner, frontend approach, data layer, migration tool, worker model, and portability plan in a superseding accepted decision.
+NestJS offers strong module and type tooling and remains a credible alternative. It was not selected for the baseline because it would also require choosing and governing a separate ORM/migration stack and frontend rendering approach, increasing the number of foundational choices before domain implementation. Reconsider if maintainer proficiency or verified hosting strongly favors long-running Node.js services.
+
+### Django 5.2 LTS with Python 3.13
+
+Django offers mature forms, ORM, migrations, authorization, and tests. The supported 5.2 LTS line is a comparison target for its maintenance horizon, not a claim that it is the newest Django release. It was not selected because the proposed Laravel approach integrates the web and optional queue/scheduler conventions in one framework, while the comparable Django worker/deployment conventions still need selection. This is a provisional design judgment, not evidence of superior performance or team familiarity. Reconsider if maintainer capability, approved data workflows, or hosting evidence favors Python.
+
+### Full single-page application
+
+A standalone SPA is rejected as the default because it adds an API/authentication/client-state surface without evidence that M0 workflows need it. Targeted progressive enhancement can be adopted behind server-owned commands and accessible fallbacks.
+
+## Operational consequences
+
+- Web, worker, and scheduler are distinct supervised process roles built from the same immutable artifact.
+- Background work runs only in an approved MIS environment. GitHub Actions may validate source changes but cannot run operational jobs.
+- A database-backed queue may be the first durable queue if asynchronous work is later authorized. No queue is enabled merely because Laravel supports one, and Redis is not required without measured need.
+- Dependency audits, supported-version monitoring, and patch ownership are release responsibilities.
+- Application and database migrations are deliberate deployment steps, never implicit web-start behavior.
+
+## Evidence still required before acceptance
+
+- actual host OS, architecture, PHP/extension, process-supervisor, worker, scheduler, TLS, storage, network, database, backup, monitoring, and deployment constraints;
+- named application, runtime, dependency, and incident owners;
+- a clean locked install and canonical test command on the supported contributor platforms;
+- a synthetic spike covering database constraints/concurrency, authorization, audit, migration failure/recovery, supervised work, accessible responsive forms, backup, restore, and deployment;
+- dependency and container vulnerability review; and
+- independent review recorded in the pull request.
+
+## References
+
+- [Laravel 13 release notes and support policy](https://laravel.com/framework/docs/13.x/releases)
+- [Laravel deployment documentation](https://laravel.com/framework/docs/13.x/deployment)
+- [Laravel frontend documentation](https://laravel.com/framework/docs/13.x/frontend)
+- [Laravel queue documentation](https://laravel.com/framework/docs/13.x/queues)
+- [PHP supported versions](https://www.php.net/supported-versions.php)
+- [Composer basic usage and lockfiles](https://getcomposer.org/doc/01-basic-usage.md)
+- [Node.js release schedule](https://nodejs.org/en/about/previous-releases)
+- [NestJS 12 runtime and CLI migration guide](https://docs.nestjs.com/migration-guide)
+- [Django supported release lines](https://www.djangoproject.com/download/)
+- [M0 non-feature validation plan](../m0-validation-plan.md)
+
+## Revisit conditions
+
+Revisit if the approved host cannot operate the process model, maintainers cannot support the stack, representative accessibility or workflow tests fail, or a different stack materially lowers verified risk. A change requires a superseding ADR and a migration/portability plan.

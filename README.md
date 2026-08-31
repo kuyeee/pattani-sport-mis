@@ -6,7 +6,7 @@ This public repository is for source control, specifications, issues, pull reque
 
 ## Current status
 
-The project is establishing its audit and contribution baseline. Membership, QR registration, training, competition, finance, welfare, and SAT evaluation features are intentionally not implemented yet.
+The project is establishing its audit baseline and proposed M0.2 technology/runtime decisions. Membership, QR registration, training, competition, finance, welfare, and SAT evaluation features are intentionally not implemented yet.
 
 Start with:
 
@@ -16,6 +16,11 @@ Start with:
 - [Privacy boundary](docs/privacy.md)
 - [Security architecture](docs/security.md)
 - [M0.1 technical foundation](docs/technical-foundation.md)
+- [M0.2 technology and runtime decision](docs/technology-runtime.md)
+- [Runtime and deployment profile](docs/runtime-profile.md)
+- [Migration safety](docs/migration-safety.md)
+- [Authentication and authorization](docs/authentication-authorization.md)
+- [M0.2 test architecture](docs/test-architecture.md)
 - [Initial module boundaries](docs/module-boundaries.md)
 - [Canonical core](docs/canonical-core.md)
 - [Testing strategy](docs/testing-strategy.md)

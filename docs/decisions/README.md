@@ -18,5 +18,9 @@ Statuses are `Proposed`, `Accepted`, `Superseded`, or `Rejected`. Accepted recor
 
 - [ADR-0001: Greenfield independence and public repository boundary](0001-greenfield-independence.md)
 - [ADR-0002: Modular monolith first](0002-modular-monolith-first.md) — Proposed
-- [ADR-0003: Canonical database candidate](0003-database-candidate.md) — Proposed
-- [ADR-0004: Application stack candidate](0004-application-stack-candidate.md) — Proposed
+- [ADR-0003: PostgreSQL as the canonical database](0003-database-candidate.md) — Proposed
+- [ADR-0004: Laravel server-first application stack](0004-application-stack-candidate.md) — Proposed
+- [ADR-0005: Portable OCI runtime and explicit process roles](0005-runtime-deployment-profile.md) — Proposed
+- [ADR-0006: Laravel migrations with PostgreSQL forward-recovery policy](0006-migration-framework-and-safety.md) — Proposed
+- [ADR-0007: Provider-neutral session authentication and contextual authorization](0007-authentication-and-authorization.md) — Proposed
+- [ADR-0008: Composer-led risk-based test toolchain](0008-test-toolchain.md) — Proposed

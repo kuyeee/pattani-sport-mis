@@ -1,6 +1,6 @@
 # M0.1 Technical Foundation Specification
 
-- **Status:** Proposed
+- **Status:** Proposed; technology candidates advanced by M0.2
 - **Milestone:** [M0 Foundation](https://github.com/kuyeee/pattani-sport-mis/milestone/1)
 - **Scope:** Technical architecture and decision criteria before domain implementation
 - **Non-goals:** Framework scaffold, database migration, feature implementation, production deployment, or operational data processing
@@ -8,6 +8,12 @@
 ## Purpose
 
 M0.1 defines the smallest technical foundation needed to make later implementation choices reviewable. It deliberately leaves the application stack and database engine open until hosting constraints, maintainer capability, and representative technical spikes provide evidence.
+
+## M0.2 successor decision
+
+[M0.2 Technology and Runtime Decision](technology-runtime.md) now proposes Laravel 13/PHP 8.5, PostgreSQL 18, a server-first interface, an OCI/Linux process contract, Laravel migrations, provider-neutral session authentication with contextual authorization, and a Composer-led test architecture. ADRs 0003–0008 contain the decisions and alternatives. Credential-provider selection remains deferred pending hosting and identity evidence.
+
+These selections remain `Proposed`, not `Accepted`: no hosting inventory or representative application/database/runtime spike is available, and the current evidence workstation lacks PHP, Composer, PostgreSQL tooling, and a container runtime. M0.2 narrows the target for validation; it does not waive the decision gates below or authorize scaffolding, migrations, features, or production deployment.
 
 ## Project model
 
@@ -75,7 +81,7 @@ Candidates are evaluated as families. A final decision must name a framework, su
 | Current hosting constraints | Unknown; may be favorable on shared PHP hosting | Unknown | Unknown |
 | Future portability | Strong with container/process-neutral design | Strong with container/process-neutral design | Strong with WSGI/ASGI and process-neutral design |
 
-**Proposed, not final:** shortlist one maintained opinionated candidate from each family for a small deployment spike. Do not scaffold a framework until hosting facts and maintainer availability are recorded.
+**M0.1 evaluation result:** shortlist one maintained opinionated candidate from each family for a small deployment spike. M0.2 subsequently selected Laravel 13/PHP 8.5 as the proposed target; do not scaffold it until the remaining host and review gates are addressed.
 
 ## Database candidates
 
@@ -92,7 +98,7 @@ Candidates are evaluated as families. A final decision must name a framework, su
 | Current hosting constraints | Unknown | Unknown; potentially broader low-cost hosting |
 | Future portability/analytics | Strong SQL, views, JSON, indexing, windows, and analytics interoperability | Strong common SQL and analytics support; engine/version differences need control |
 
-Database selection remains `Proposed`; see [ADR-0003](decisions/0003-database-candidate.md). Hosting compatibility and operator familiarity are open questions.
+PostgreSQL 18 is the M0.2 proposed selection; see [ADR-0003](decisions/0003-database-candidate.md). Hosting compatibility, recovery evidence, and operator ownership remain open acceptance gates.
 
 ## Frontend candidates
 
@@ -109,7 +115,7 @@ Database selection remains `Proposed`; see [ADR-0003](decisions/0003-database-ca
 | Current hosting constraints | Likely favorable, not yet verified | Unknown | Unknown but generally compatible with server-first deployment |
 | Future portability | Strong through stable HTTP contracts | Strong through stable APIs | Strong when enhancement layer uses documented APIs |
 
-**Proposed, not final:** prefer a responsive server-first or hybrid proof of concept for staff workflows unless usability evidence shows that a full SPA is necessary. This is a direction for evaluation, not a selected implementation.
+**M0.2 proposed selection:** use responsive server-rendered Blade with targeted progressive enhancement unless usability evidence shows that a richer client is necessary. The server remains authoritative; this selection still requires accessibility and staff-journey validation.
 
 ## Mobile strategy
 
@@ -159,4 +165,4 @@ Before accepting an application or database ADR, reviewers need:
 - Which staff workflows need rich client behavior or offline capability?
 - What authoritative SAT specifications and historical source evidence will later govern evaluation?
 
-Until these questions have evidence, the stack and database remain candidates rather than final selections.
+Until these questions have evidence and independent review, the M0.2 selections remain proposed rather than accepted implementation authority.

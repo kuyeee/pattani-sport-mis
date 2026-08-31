@@ -25,6 +25,12 @@ Git history is difficult to erase reliably. If sensitive material appears, stop 
 | Highly restricted | Authentication material, QR token material, welfare/finance details | Segregated access, strong audit, never public |
 | Derived assessment | Scores, eligibility, exclusions, lineage | Access by assessment role; publication only through approved projection |
 
+## M0.2 identity and session boundary
+
+The [authentication and authorization proposal](authentication-authorization.md) retains Identity-owned accounts, credential references, sessions, and grants separately from Registry-owned people and Governance-owned appointments. Account identifiers, provider subjects, session metadata, authentication outcomes, and access-grant history are not public fields. Credentials, factor/recovery secrets, and raw sessions are Highly restricted; verifiers and minimized audit metadata still need access and retention controls.
+
+Provider selection requires an explicit data-flow inventory covering claims received, recipients, residency, recovery channels, availability, account deletion/deprovisioning, and exit. No external identity provider or data transfer is authorized by M0.2. Session/device/network metadata must be minimized, purpose-bound, and retained only under a reviewed policy; no biometric template collection is proposed. Operational facts and closed assessment evidence remain separate from account lifecycle.
+
 ## Public projections
 
 Public output must be built from an explicit schema of approved fields. Removing fields from an internal object at the final step is insufficient. Review small-group inference, historical linkage, free text, URLs, file metadata, and identifiers before publication.

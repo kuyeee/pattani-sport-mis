@@ -5,6 +5,7 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,17 +36,41 @@ class RepositoryPolicyTests(unittest.TestCase):
             "docs/data-access-rules.md",
             "docs/testing-strategy.md",
             "docs/local-development.md",
+            "docs/technology-runtime.md",
+            "docs/m0-validation-plan.md",
+            "docs/runtime-profile.md",
+            "docs/migration-safety.md",
+            "docs/authentication-authorization.md",
+            "docs/test-architecture.md",
             "docs/decisions/README.md",
             "docs/decisions/0001-greenfield-independence.md",
             "docs/decisions/0002-modular-monolith-first.md",
             "docs/decisions/0003-database-candidate.md",
             "docs/decisions/0004-application-stack-candidate.md",
+            "docs/decisions/0005-runtime-deployment-profile.md",
+            "docs/decisions/0006-migration-framework-and-safety.md",
+            "docs/decisions/0007-authentication-and-authorization.md",
+            "docs/decisions/0008-test-toolchain.md",
             ".github/ISSUE_TEMPLATE/audit-review.yml",
             ".github/ISSUE_TEMPLATE/audit-finding.yml",
             ".github/pull_request_template.md",
         ]
         missing = [relative for relative in required if not (ROOT / relative).is_file()]
         self.assertEqual([], missing, f"Missing required files: {missing}")
+
+    def test_markdown_relative_file_links_resolve(self):
+        documents = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"), *(ROOT / ".github").rglob("*.md")]
+        missing = []
+        for document in documents:
+            content = document.read_text(encoding="utf-8")
+            for target in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", content):
+                url = urlsplit(target.strip("<>"))
+                if url.scheme or url.netloc or not url.path:
+                    continue
+                linked = (document.parent / unquote(url.path)).resolve()
+                if not linked.is_relative_to(ROOT) or not linked.is_file():
+                    missing.append((document.relative_to(ROOT).as_posix(), target))
+        self.assertEqual([], missing, f"Invalid repository file links: {missing}")
 
     def assert_git_ignored(self, relative: str):
         result = subprocess.run(

@@ -28,6 +28,24 @@ This dictionary defines conceptual fields used in specifications. Physical names
 | `Affiliation` | Person–organization relationship | Effective-dated; type and evidence required |
 | `Membership` | Membership decision | Effective-dated; references person, does not copy identity data |
 
+## M0.2 account and authorization concepts
+
+These are conceptual fields, not a schema. Identity owns every field below unless the owner column says otherwise; references do not duplicate another context's facts. Retention and concrete types remain review gates.
+
+| Entity / field group | Canonical owner | Meaning and controls |
+| --- | --- | --- |
+| `Account.account_id`, lifecycle state | Identity | Opaque stable principal; Internal; suspension invalidates access |
+| `Account.person_id` | Identity owns link; Registry owns referenced Person | Optional attributable link; Sensitive; no name/contact copy |
+| `Account.login_identifier`, provider issuer/subject reference | Identity owns binding; chosen provider owns its identity assertion | Sensitive; no identity matching by display name/email alone; provider not selected |
+| Credential/authenticator reference, password verifier if first-party selected | Identity for local credentials; selected provider otherwise | Highly restricted; no plaintext secret, public projection, or logging |
+| `Session` account reference, creation/activity/absolute expiry, assurance and revocation state | Identity | Sensitive metadata; raw session credential Highly restricted and never logged; policy checks current grants |
+| Role definition and authorization policy version | Identity | Internal/security-sensitive; versioned rules, no privilege inferred from a name |
+| `RoleGrant` account/role/organization references, allowed purpose, effective interval | Identity | Internal/security-sensitive; explicit deny-by-default scope; Registry still owns referenced Organization |
+| `RoleGrant` granting/revoking actor, reason, approval reference, revision/history | Identity | Sensitive; attributable and history-preserving; no self-approval |
+| Authorization audit actor/target/scope/action/outcome/time/correlation/approval metadata | Audit | Append-oriented minimized evidence; Identity supplies decision, not authority to alter its audit record |
+
+Detailed requirements are in [authentication-authorization.md](authentication-authorization.md). Any implementation must add concrete constraints, nullability, access, retention, and recovery rules before migration review.
+
 ## Sports operations
 
 | Entity / field | Meaning | Key rules |

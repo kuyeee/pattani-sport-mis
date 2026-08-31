@@ -42,7 +42,7 @@ Operational contexts cannot write evaluation scores. Evaluation cannot rewrite o
 - The SAT evaluation boundary reads approved semantic inputs and writes derived outputs and snapshots only.
 - Public website/API projections use explicit allowlists and cannot query internal tables directly.
 
-The eventual deployment topology remains undecided. GitHub is never the application runtime or business-process scheduler.
+M0.2 proposes the provider-neutral topology in [runtime-profile.md](runtime-profile.md); it remains unverified until hosting evidence and independent review are complete. GitHub is never the application runtime or business-process scheduler.
 
 ## Source-of-truth rules
 
@@ -74,4 +74,4 @@ Design reviews must assess indexing, query scope, bounded batch sizes, import ba
 
 ## Open decisions
 
-Technology stack, deployment topology, database engine, authentication provider, retention periods, and SAT source authority remain open. Record durable selections as decision records and subject them to the relevant independent reviews.
+M0.2 proposes a technology stack, database, runtime profile, and provider-neutral account/session boundary in [technology-runtime.md](technology-runtime.md) and ADRs 0003–0008. They are not accepted implementation authority until their host/spike gates and independent reviews pass. The concrete hosting provider, operational ownership, credential/identity-provider selection, retention periods, and SAT source authority remain open.

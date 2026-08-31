@@ -1,7 +1,7 @@
 # M0 Testing Strategy
 
 - **Status:** Proposed
-- **Scope:** Test architecture and release evidence; framework-neutral until the application stack is accepted
+- **Scope:** Risk-based test strategy; selected M0.2 tool contracts are in [test-architecture.md](test-architecture.md)
 
 ## Principles
 
@@ -119,7 +119,9 @@ Repository policy checks scan fixtures for obvious PII patterns. Manual review r
 
 ## Test execution contract
 
-Before a stack is selected, repository policy tests run with:
+M0.2 proposes `composer test` as the eventual canonical entry point, with PHPUnit/Laravel tests, PostgreSQL 18 database evidence, Pint, PHPStan/Larastan, dependency audits, Playwright/axe browser checks, and the existing Python repository-policy checks. [ADR-0008](decisions/0008-test-toolchain.md) records the selection and [test-architecture.md](test-architecture.md) defines suites and gates. No runnable application toolchain is scaffolded yet.
+
+Until that bootstrap is separately authorized, repository policy tests run with:
 
 ```text
 python -m unittest discover -s tests -v

@@ -2,7 +2,7 @@
 
 This roadmap describes sequencing, not a delivery promise. Each phase requires separate authorization and review.
 
-## Phase 0 — Public audit and contribution baseline (current)
+## Phase 0 — Public audit and contribution baseline
 
 - governance and contributor workflow;
 - architecture, domain, privacy, and security specifications;
@@ -37,6 +37,29 @@ The application and database choices remain proposed until hosting constraints, 
 - [ ] Canonical core approved.
 - [ ] Test strategy approved.
 - [ ] Development setup is reproducible from a clean checkout using synthetic data only.
+
+## M0.2 — Technology & Runtime Decision (current proposal)
+
+M0.2 narrows the review target without authorizing implementation:
+
+- Laravel 13 on PHP 8.5 with a server-rendered, progressively enhanced interface;
+- PostgreSQL 18 as the canonical database;
+- a provider-neutral Linux OCI process and deployment contract;
+- Laravel migrations under an expand-to-contract and forward-recovery policy;
+- a provider-neutral account boundary (provider selection deferred), privileged MFA, server sessions, and contextual deny-by-default authorization; and
+- a Composer-led PHPUnit/PostgreSQL/static/security/browser test architecture.
+
+See [the M0.2 decision map](docs/technology-runtime.md) and ADRs 0003–0008. All decisions are `Proposed` pending hosting evidence, representative synthetic spikes, and independent review. M0.2 contains no framework scaffold, schema migration, production infrastructure, or domain feature.
+
+### Definition of Done
+
+- [x] Proposed application, database, runtime, migration, identity/authorization, and test decisions are documented with alternatives and consequences.
+- [x] Explicit version/support, source-of-truth, isolation, recovery, and no-feature boundaries are documented.
+- [ ] Hosting inventory and named operational ownership are reviewed.
+- [ ] Clean locked setup and canonical tests pass twice on each supported contributor path.
+- [ ] Synthetic runtime/database/migration/authorization/recovery spike evidence is attached.
+- [ ] Required independent-review decisions are recorded and all Critical findings in scope are resolved and verified.
+- [ ] ADRs 0003–0008 are accepted by authorized maintainers.
 
 ## Future phases (not authorized in this change)
 

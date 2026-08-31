@@ -12,7 +12,9 @@ This document states required security properties. The systematic threat invento
 
 ## Authentication and sessions
 
-The authentication provider is undecided. Any design must support strong credential handling, administrative multi-factor authentication, short-lived sessions appropriate to risk, revocation, session rotation after privilege changes, secure cookie/token storage, rate limiting, and safe recovery. Authentication credentials and raw recovery or QR tokens must never appear in logs.
+M0.2 proposes a provider-neutral account/session adapter using Laravel's authentication/session boundary. First-party credentials and OIDC remain options; no provider is selected without hosting and identity requirements. The detailed proposal, MFA/recovery/session rules, and open gates are in [ADR-0007](decisions/0007-authentication-and-authorization.md) and [authentication-authorization.md](authentication-authorization.md). The decision remains `Proposed` pending independent review and implementation evidence.
+
+Any design must support strong credential handling, privileged multi-factor authentication, short-lived sessions appropriate to risk, revocation, session rotation after privilege changes, secure cookie/token storage, rate limiting, and safe recovery. Authentication credentials and raw recovery or QR tokens must never appear in logs.
 
 ## Authorization
 

@@ -4,6 +4,12 @@ This conceptual model establishes names, ownership, and invariants. It is not a 
 
 ## Identity and organizations
 
+### Account, RoleGrant, and authentication boundary
+
+Identity owns application accounts, credential/provider references, sessions, role definitions/grants, and authorization policy versions. An `Account` is not a `Person`; any link is an attributable reference to Registry, never a copied person profile. A `RoleGrant` records account, role, scope, purpose, effective interval, grant/revocation authority, and safe approval evidence. Governance appointments and operational affiliations do not automatically grant application privileges.
+
+[The M0.2 authentication and authorization contract](authentication-authorization.md) defines the proposed session, MFA, recovery, and contextual policy boundary. Credential-provider selection remains open pending hosting/identity evidence. No physical schema or authentication implementation is authorized here.
+
 ### Person
 
 A unique human represented by an opaque `person_id`. Names, contacts, government identifiers, and other sensitive attributes are not identity keys. Potential duplicates are reviewed through an attributable resolution process; records are never silently merged.
